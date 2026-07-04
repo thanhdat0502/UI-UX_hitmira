@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HIT MIRA Chat Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-error-container": "#93000a",
+                "on-primary-fixed-variant": "#723600",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#e5eeff",
+                "on-tertiary-fixed-variant": "#5c4208",
+                "surface-variant": "#d4e4fc",
+                "on-error": "#ffffff",
+                "tertiary-container": "#bf9c5b",
+                "primary-fixed-dim": "#ffb786",
+                "on-primary-container": "#5b2a00",
+                "surface-bright": "#f8f9ff",
+                "error": "#ba1a1a",
+                "secondary": "#555f71",
+                "on-tertiary-fixed": "#271900",
+                "primary-container": "#f58220",
+                "secondary-fixed": "#d9e3f9",
+                "on-secondary-fixed-variant": "#3d4759",
+                "outline": "#8a7264",
+                "surface-container-highest": "#d4e4fc",
+                "on-surface-variant": "#564336",
+                "on-background": "#0d1c2e",
+                "inverse-surface": "#223144",
+                "secondary-fixed-dim": "#bdc7dc",
+                "tertiary": "#775a20",
+                "on-secondary-container": "#596376",
+                "primary-fixed": "#ffdcc6",
+                "background": "#f8f9ff",
+                "inverse-on-surface": "#eaf1ff",
+                "on-tertiary-container": "#4b3400",
+                "tertiary-fixed": "#ffdea7",
+                "on-surface": "#0d1c2e",
+                "surface": "#f8f9ff",
+                "surface-container-low": "#eff4ff",
+                "surface-container-high": "#dce9ff",
+                "tertiary-fixed-dim": "#e8c17d",
+                "on-secondary-fixed": "#121c2c",
+                "on-primary": "#ffffff",
+                "surface-dim": "#ccdbf4",
+                "error-container": "#ffdad6",
+                "inverse-primary": "#ffb786",
+                "on-primary-fixed": "#311300",
+                "on-secondary": "#ffffff",
+                "primary": "#964900",
+                "surface-tint": "#964900",
+                "secondary-container": "#d6e0f6",
+                "on-tertiary": "#ffffff",
+                "outline-variant": "#ddc1b0"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "margin-desktop": "64px",
+                "unit": "4px",
+                "max-width": "1280px",
+                "margin-mobile": "16px",
+                "gutter": "24px"
+        },
+        "fontFamily": {
+                "label-sm": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "body-sm": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Manrope"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Manrope"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "headline-xl": [
+                        "Manrope"
+                ],
+                "headline-md": [
+                        "Manrope"
+                ]
+        },
+        "fontSize": {
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "14px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-xl": [
+                        "40px",
+                        {
+                                "lineHeight": "48px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 1);
+        }
+        .ai-pulse {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0% { opacity: 0.6; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.6; transform: scale(0.95); }
+        }
+        /* Custom Scrollbar for Chat History */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ddc1b0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8a7264;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col w-[280px] h-full fixed left-0 top-0 bg-white/80 backdrop-blur-xl border-r border-white/20 shadow-sm p-unit*4 z-50">
+<!-- Brand & User Profile -->
+<div class="flex items-center gap-3 mb-6 p-2">
+<img alt="HIT MIRA Logo" class="w-10 h-10 rounded-md object-contain shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU9H5xxaTuMBlUbf1_eItcKWXQeM1a5HutBwpPBN7YKsII697ZrQjoU6D2lJ0eE3N3LuFKZnvJ9QjLiIgR5Pjn3zwkG-rbTzOJiHss6SqfbH5nSPjYbXxE6hwOa9-F25PYRxIrYTrWlyD9n0HrKInzh3neer0rql5DciGew1o5QdD0fHzqIY31y5JMHJjwuu6CV8SER_DbFED8tVEsvfn49DeQaWQj5zqjhwLwqhpDjByXzmgFmQV1f8BiC9gC2txXXIgjtNdTUL0"/>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-black text-primary">HIT MIRA</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Academic Assistant</span>
+</div>
+</div>
+<!-- CTA New Chat -->
+<button class="w-full bg-primary text-white rounded-lg py-3 px-4 flex items-center justify-center gap-2 mb-6 hover:bg-primary-container transition-colors duration-200 scale-98 active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="font-label-md text-label-md font-semibold">New Chat</span>
+</button>
+<!-- Search Bar -->
+<div class="relative mb-6">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-9 pr-4 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search history..." type="text"/>
+</div>
+<!-- Chat History List -->
+<div class="flex-1 overflow-y-auto space-y-1 pr-2">
+<p class="font-label-sm text-label-sm text-outline mb-2 px-2 uppercase tracking-wider">History</p>
+<a class="flex items-center gap-3 p-3 rounded-lg text-primary font-bold bg-primary/5 hover:bg-primary/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[18px] opacity-70 group-hover:opacity-100">chat_bubble</span>
+<span class="font-body-md text-body-md truncate">HIT Open Day 2025</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-primary/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[18px] opacity-70 group-hover:opacity-100">chat_bubble</span>
+<span class="font-body-md text-body-md truncate">Tuyển Thành Viên HIT</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-primary/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[18px] opacity-70 group-hover:opacity-100">chat_bubble</span>
+<span class="font-body-md text-body-md truncate">HIT Tech Show</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-primary/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[18px] opacity-70 group-hover:opacity-100">chat_bubble</span>
+<span class="font-body-md text-body-md truncate">Nội Quy CLB</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-primary/10 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[18px] opacity-70 group-hover:opacity-100">chat_bubble</span>
+<span class="font-body-md text-body-md truncate">Hackathon HIT</span>
+</a>
+</div>
+<!-- Footer Actions -->
+<div class="mt-auto pt-4 border-t border-outline-variant/30 space-y-1">
+<button class="w-full flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-primary/10 transition-colors duration-200">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md font-medium">Settings</span>
+</button>
+<button class="w-full flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-error transition-colors duration-200">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-md text-label-md font-medium">Logout</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-[280px] flex flex-col h-full bg-cover bg-center" data-alt="A clean, highly abstract, subtle geometric background for a modern SaaS interface. Minimalist light mode, large swaths of white (#ffffff) and pale ice-blue (#f8f9ff) with soft, diffused gradients. No distinct objects, just soft atmospheric depth reflecting a highly intelligent, academic AI workspace." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCh4fh7g7TniEzcxOGT5gibQoj7j5aG9dk7n15jNquMkpO1LE4JWvflxbAtDt5XzfHNgQgKRxGfmzF1YHXHs8KEaTV1ihKGGlC0JJEKd557g3L3UKWSTM2jmS0-Gh1-kt0UhpN8qJE62d_VYcnRwFtPdxrpB9fVifWc7qGogTzmMpBnkBy6sUQHG7ZvpIY7dmHT58j_mfOzZgKPEiTej9tAe_5pbKkouBuvwDJSmrWa0huAKJcmtEXmvjHxfvz1ayEUGchmeH8f1K4')">
+<!-- TopAppBar -->
+<header class="h-16 flex items-center justify-between px-gutter glass-panel sticky top-0 z-40 border-b border-white/20">
+<!-- Mobile Menu Toggle (hidden on desktop) -->
+<button class="md:hidden text-primary p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Center/Left Area -->
+<div class="flex items-center gap-3">
+<img alt="HIT Logo" class="w-8 h-8 rounded-md object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU9H5xxaTuMBlUbf1_eItcKWXQeM1a5HutBwpPBN7YKsII697ZrQjoU6D2lJ0eE3N3LuFKZnvJ9QjLiIgR5Pjn3zwkG-rbTzOJiHss6SqfbH5nSPjYbXxE6hwOa9-F25PYRxIrYTrWlyD9n0HrKInzh3neer0rql5DciGew1o5QdD0fHzqIY31y5JMHJjwuu6CV8SER_DbFED8tVEsvfn49DeQaWQj5zqjhwLwqhpDjByXzmgFmQV1f8BiC9gC2txXXIgjtNdTUL0"/>
+<div class="flex flex-col">
+<h1 class="font-headline-md text-headline-md font-black text-primary">HIT MIRA</h1>
+</div>
+<div class="flex items-center gap-1.5 ml-4 bg-surface-container-low px-3 py-1 rounded-full border border-surface-container-high">
+<span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-secondary">AI Online</span>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img class="w-9 h-9 rounded-full object-cover border-2 border-surface-container-highest shadow-sm" data-alt="A professional headshot of a young university student wearing casual academic attire, soft natural lighting, light clean background, conveying intelligence and focus. Corporate SaaS profile picture style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbg3oU2OMpClQ-TtChEZK81sSp8ZbiP966TVpuKVkEqvWRAEnmVzuOIQLDhM5Ikk7wM68XJ23gwB_ogvXlL63Sm3AtHpqoxhv1Uj8GXcC9MOj3sRu3wDTAlCnmZspFKKTFk_9Q3tM7W54MCUGEe7ubFD8TCN-y-btYosEsASyTynadiNZoYbM-_Ry9rQEnWm_sxi-aeghn2u35_a9AXhGKqPK-SIN1P2PbWCnpR5dlGtYrcepYhWhg3SXlR9Ac0Yx0KapPGk3_kio"/>
+</div>
+</header>
+<!-- Chat Canvas -->
+<div class="flex-1 overflow-y-auto px-4 md:px-8 py-6 flex justify-center">
+<div class="w-full max-w-4xl flex flex-col gap-8 pb-32">
+<!-- Date Divider -->
+<div class="flex justify-center my-4">
+<span class="bg-surface-container-high text-on-surface-variant px-4 py-1 rounded-full font-label-sm text-label-sm shadow-sm border border-white">Today</span>
+</div>
+<!-- User Bubble -->
+<div class="flex justify-end w-full group">
+<div class="max-w-[85%] md:max-w-[70%] bg-surface-container-low border border-surface-container-highest text-on-surface rounded-2xl rounded-tr-sm px-5 py-4 shadow-sm hover:-translate-y-0.5 transition-transform duration-200">
+<p class="font-body-md text-body-md">Cho tôi xem thông tin về sự kiện HIT Open Day sắp tới?</p>
+</div>
+</div>
+<!-- AI Bubble (Thinking State) -->
+<div class="flex justify-start w-full gap-4 group">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20 shadow-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">temp_preferences_custom</span>
+</div>
+<div class="max-w-[85%] md:max-w-[70%] glass-panel rounded-2xl rounded-tl-sm px-5 py-4 shadow-md flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[16px] ai-pulse">search_insights</span>
+<span class="font-label-md text-label-md font-semibold ai-pulse">Đang truy xuất dữ liệu... Đang tìm kiếm sự kiện...</span>
+</div>
+<!-- Placeholder for animated loading state -->
+<div class="w-full h-12 bg-surface-container-low rounded-lg animate-pulse border border-surface-container-high mt-2 flex items-center px-4">
+<div class="flex gap-2">
+<div class="w-2 h-2 rounded-full bg-primary/40 animate-bounce" style="animation-delay: 0ms"></div>
+<div class="w-2 h-2 rounded-full bg-primary/60 animate-bounce" style="animation-delay: 150ms"></div>
+<div class="w-2 h-2 rounded-full bg-primary/80 animate-bounce" style="animation-delay: 300ms"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Suggested Chips -->
+<div class="flex justify-center gap-3 flex-wrap mt-4">
+<button class="bg-primary/5 border border-primary/20 text-primary font-label-md text-label-md px-4 py-2 rounded-full hover:bg-primary hover:text-white transition-all duration-200 shadow-sm">
+                        Quy định tham gia
+                    </button>
+<button class="bg-primary/5 border border-primary/20 text-primary font-label-md text-label-md px-4 py-2 rounded-full hover:bg-primary hover:text-white transition-all duration-200 shadow-sm">
+                        Lịch trình sự kiện
+                    </button>
+<button class="bg-primary/5 border border-primary/20 text-primary font-label-md text-label-md px-4 py-2 rounded-full hover:bg-primary hover:text-white transition-all duration-200 shadow-sm">
+                        Danh sách diễn giả
+                    </button>
+</div>
+</div>
+</div>
+<!-- Input Area (Fixed Bottom) -->
+<div class="absolute bottom-0 left-0 md:left-[280px] right-0 p-4 md:p-8 bg-gradient-to-t from-background via-background/90 to-transparent pointer-events-none flex justify-center">
+<div class="w-full max-w-4xl pointer-events-auto">
+<div class="glass-panel rounded-[24px] p-2 shadow-[0_8px_30px_rgb(0,0,0,0.08)] flex flex-col gap-2 border border-surface-container-highest transition-all duration-300 focus-within:shadow-[0_8px_40px_rgba(150,73,0,0.1)] focus-within:border-primary/30">
+<textarea class="w-full bg-transparent border-none resize-none focus:ring-0 font-body-md text-body-md text-on-surface px-4 py-3 placeholder:text-outline" placeholder="Hãy hỏi về nội quy, sự kiện hoặc tải ảnh lên để tìm kiếm..." rows="1"></textarea>
+<div class="flex items-center justify-between px-2 pb-1">
+<!-- Attachment Tools -->
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-full transition-colors" title="Upload Image">
+<span class="material-symbols-outlined text-[20px]">image</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-full transition-colors" title="Upload Document">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-full transition-colors" title="Upload Video">
+<span class="material-symbols-outlined text-[20px]">movie</span>
+</button>
+<div class="w-[1px] h-5 bg-outline-variant/50 mx-1"></div>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-full transition-colors" title="Voice Input">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+</div>
+<!-- Send Button -->
+<button class="bg-surface-container-highest text-outline p-2.5 rounded-full transition-all duration-200 hover:bg-primary hover:text-white" id="sendBtn">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<div class="text-center mt-3">
+<span class="font-label-sm text-label-sm text-outline">HIT MIRA can make mistakes. Consider verifying important information.</span>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple script to auto-resize textarea and change send button state
+        document.addEventListener('DOMContentLoaded', () => {
+            const textarea = document.querySelector('textarea');
+            const sendBtn = document.getElementById('sendBtn');
+
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+                
+                if(this.value.trim().length > 0) {
+                    sendBtn.classList.remove('bg-surface-container-highest', 'text-outline');
+                    sendBtn.classList.add('bg-primary', 'text-white', 'shadow-md');
+                } else {
+                    sendBtn.classList.add('bg-surface-container-highest', 'text-outline');
+                    sendBtn.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                }
+            });
+        });
+    </script>
+</body></html>

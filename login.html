@@ -1,0 +1,292 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>HIT MIRA - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-error-container": "#93000a",
+                "on-primary-fixed-variant": "#723600",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#e5eeff",
+                "on-tertiary-fixed-variant": "#5c4208",
+                "surface-variant": "#d4e4fc",
+                "on-error": "#ffffff",
+                "tertiary-container": "#bf9c5b",
+                "primary-fixed-dim": "#ffb786",
+                "on-primary-container": "#5b2a00",
+                "surface-bright": "#f8f9ff",
+                "error": "#ba1a1a",
+                "secondary": "#555f71",
+                "on-tertiary-fixed": "#271900",
+                "primary-container": "#f58220",
+                "secondary-fixed": "#d9e3f9",
+                "on-secondary-fixed-variant": "#3d4759",
+                "outline": "#8a7264",
+                "surface-container-highest": "#d4e4fc",
+                "on-surface-variant": "#564336",
+                "on-background": "#0d1c2e",
+                "inverse-surface": "#223144",
+                "secondary-fixed-dim": "#bdc7dc",
+                "tertiary": "#775a20",
+                "on-secondary-container": "#596376",
+                "primary-fixed": "#ffdcc6",
+                "background": "#f8f9ff",
+                "inverse-on-surface": "#eaf1ff",
+                "on-tertiary-container": "#4b3400",
+                "tertiary-fixed": "#ffdea7",
+                "on-surface": "#0d1c2e",
+                "surface": "#f8f9ff",
+                "surface-container-low": "#eff4ff",
+                "surface-container-high": "#dce9ff",
+                "tertiary-fixed-dim": "#e8c17d",
+                "on-secondary-fixed": "#121c2c",
+                "on-primary": "#ffffff",
+                "surface-dim": "#ccdbf4",
+                "error-container": "#ffdad6",
+                "inverse-primary": "#ffb786",
+                "on-primary-fixed": "#311300",
+                "on-secondary": "#ffffff",
+                "primary": "#964900",
+                "surface-tint": "#964900",
+                "secondary-container": "#d6e0f6",
+                "on-tertiary": "#ffffff",
+                "outline-variant": "#ddc1b0"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "margin-desktop": "64px",
+                "unit": "4px",
+                "max-width": "1280px",
+                "margin-mobile": "16px",
+                "gutter": "24px"
+        },
+        "fontFamily": {
+                "label-sm": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "body-sm": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Manrope"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Manrope"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "headline-xl": [
+                        "Manrope"
+                ],
+                "headline-md": [
+                        "Manrope"
+                ]
+        },
+        "fontSize": {
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "14px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-xl": [
+                        "40px",
+                        {
+                                "lineHeight": "48px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+            color: #0d1c2e;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        .ai-gradient-bg {
+            background: radial-gradient(circle at top right, #ffdcc6 0%, #f8f9ff 50%, #ffdea7 100%);
+        }
+    </style>
+</head>
+<body class="ai-gradient-bg min-h-screen flex items-center justify-center p-gutter relative overflow-hidden">
+<!-- Abstract Background Elements -->
+<div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-primary-fixed-dim rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-96 h-96 bg-primary-container rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style="animation-delay: 2s;"></div>
+<main class="w-full max-w-[1000px] flex flex-col md:flex-row glass-panel rounded-xl overflow-hidden relative z-10 shadow-2xl">
+<!-- Left Side: Illustration / Brand Story -->
+<div class="hidden md:flex flex-col justify-center items-center w-1/2 p-12 bg-primary/5 border-r border-white/20 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent"></div>
+<div class="relative z-10 text-center flex flex-col items-center">
+<div class="w-48 h-48 mb-8 rounded-2xl overflow-hidden shadow-lg border border-white/50 glass-panel flex items-center justify-center p-4">
+<img alt="HIT MIRA Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU9H5xxaTuMBlUbf1_eItcKWXQeM1a5HutBwpPBN7YKsII697ZrQjoU6D2lJ0eE3N3LuFKZnvJ9QjLiIgR5Pjn3zwkG-rbTzOJiHss6SqfbH5nSPjYbXxE6hwOa9-F25PYRxIrYTrWlyD9n0HrKInzh3neer0rql5DciGew1o5QdD0fHzqIY31y5JMHJjwuu6CV8SER_DbFED8tVEsvfn49DeQaWQj5zqjhwLwqhpDjByXzmgFmQV1f8BiC9gC2txXXIgjtNdTUL0">
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-4">HIT MIRA</h2>
+
+<!-- Decorative Neural Network Lines -->
+<div class="mt-12 opacity-50 flex items-center space-x-4">
+<span class="material-symbols-outlined text-primary text-4xl">auto_awesome</span>
+<div class="h-px w-16 bg-primary/30"></div>
+<span class="material-symbols-outlined text-primary text-4xl">database</span>
+<div class="h-px w-16 bg-primary/30"></div>
+<span class="material-symbols-outlined text-primary text-4xl">model_training</span>
+</div>
+</div>
+</div>
+<!-- Right Side: Login Form -->
+<div class="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-center bg-white/60">
+<!-- Mobile Logo (Hidden on Desktop) -->
+<div class="md:hidden flex flex-col items-center mb-8">
+<img alt="HIT MIRA Logo" class="w-24 h-24 mb-4 rounded-xl shadow-sm border border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU9H5xxaTuMBlUbf1_eItcKWXQeM1a5HutBwpPBN7YKsII697ZrQjoU6D2lJ0eE3N3LuFKZnvJ9QjLiIgR5Pjn3zwkG-rbTzOJiHss6SqfbH5nSPjYbXxE6hwOa9-F25PYRxIrYTrWlyD9n0HrKInzh3neer0rql5DciGew1o5QdD0fHzqIY31y5JMHJjwuu6CV8SER_DbFED8tVEsvfn49DeQaWQj5zqjhwLwqhpDjByXzmgFmQV1f8BiC9gC2txXXIgjtNdTUL0">
+<h1 class="font-headline-md text-headline-md text-primary font-bold">HIT MIRA</h1>
+</div>
+<div class="mb-8">
+<h1 class="font-headline-md text-headline-md text-on-surface font-bold mb-2">Đăng nhập</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Chào mừng trở lại. Vui lòng đăng nhập vào tài khoản của bạn.</p>
+</div>
+<form action="#" class="space-y-6" method="POST">
+<!-- Mã sinh viên -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="student_id">Mã sinh viên</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">badge</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border border-outline-variant rounded-lg bg-surface-container-lowest/50 focus:ring-2 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-shadow backdrop-blur-sm" id="student_id" name="student_id" placeholder="Nhập mã sinh viên của bạn" required="" type="text">
+</div>
+</div>
+<!-- Mật khẩu -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="password">Mật khẩu</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+<input class="block w-full pl-10 pr-10 py-3 border border-outline-variant rounded-lg bg-surface-container-lowest/50 focus:ring-2 focus:ring-primary focus:border-primary font-body-md text-body-md text-on-surface transition-shadow backdrop-blur-sm" id="password" name="password" placeholder="••••••••" required="" type="password">
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+<button class="text-outline hover:text-primary transition-colors focus:outline-none" type="button">
+<span class="material-symbols-outlined text-xl">visibility_off</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Options -->
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center">
+<input class="h-4 w-4 text-primary focus:ring-primary border-outline-variant rounded bg-surface-container-lowest cursor-pointer" id="remember_me" name="remember_me" type="checkbox">
+<label class="ml-2 block font-label-md text-label-md text-on-surface-variant cursor-pointer" for="remember_me">
+                            Ghi nhớ đăng nhập
+                        </label>
+</div>
+<div class="text-sm">
+<a class="font-label-md text-label-md text-primary hover:text-primary-container font-medium hover:underline transition-colors" href="#">
+                            Quên mật khẩu?
+                        </a>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-2">
+<button class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm font-label-md text-label-md text-on-primary bg-primary hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-200 active:scale-95 group" type="submit">
+                        Đăng nhập
+                        <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</form>
+<div class="mt-8 text-center border-t border-outline-variant/30 pt-6">
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">
+                    Bạn chưa có tài khoản? 
+                    <a class="font-label-md text-label-md text-primary font-medium hover:underline" href="#">Liên hệ Ban Quản Trị</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Subtle footer -->
+<div class="absolute bottom-4 text-center w-full">
+<p class="font-label-sm text-label-sm text-outline">© 2024 CLB HIT. Hệ thống MIRA.</p>
+</div>
+
+
+</body></html>

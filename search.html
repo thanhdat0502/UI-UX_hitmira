@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HIT MIRA - Multimodal Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-error-container": "#93000a",
+                "on-primary-fixed-variant": "#723600",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#e5eeff",
+                "on-tertiary-fixed-variant": "#5c4208",
+                "surface-variant": "#d4e4fc",
+                "on-error": "#ffffff",
+                "tertiary-container": "#bf9c5b",
+                "primary-fixed-dim": "#ffb786",
+                "on-primary-container": "#5b2a00",
+                "surface-bright": "#f8f9ff",
+                "error": "#ba1a1a",
+                "secondary": "#555f71",
+                "on-tertiary-fixed": "#271900",
+                "primary-container": "#f58220",
+                "secondary-fixed": "#d9e3f9",
+                "on-secondary-fixed-variant": "#3d4759",
+                "outline": "#8a7264",
+                "surface-container-highest": "#d4e4fc",
+                "on-surface-variant": "#564336",
+                "on-background": "#0d1c2e",
+                "inverse-surface": "#223144",
+                "secondary-fixed-dim": "#bdc7dc",
+                "tertiary": "#775a20",
+                "on-secondary-container": "#596376",
+                "primary-fixed": "#ffdcc6",
+                "background": "#f8f9ff",
+                "inverse-on-surface": "#eaf1ff",
+                "on-tertiary-container": "#4b3400",
+                "tertiary-fixed": "#ffdea7",
+                "on-surface": "#0d1c2e",
+                "surface": "#f8f9ff",
+                "surface-container-low": "#eff4ff",
+                "surface-container-high": "#dce9ff",
+                "tertiary-fixed-dim": "#e8c17d",
+                "on-secondary-fixed": "#121c2c",
+                "on-primary": "#ffffff",
+                "surface-dim": "#ccdbf4",
+                "error-container": "#ffdad6",
+                "inverse-primary": "#ffb786",
+                "on-primary-fixed": "#311300",
+                "on-secondary": "#ffffff",
+                "primary": "#964900",
+                "surface-tint": "#964900",
+                "secondary-container": "#d6e0f6",
+                "on-tertiary": "#ffffff",
+                "outline-variant": "#ddc1b0"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "margin-desktop": "64px",
+                "unit": "4px",
+                "max-width": "1280px",
+                "margin-mobile": "16px",
+                "gutter": "24px",
+                "sidebar-width": "280px",
+                "container-max": "1280px",
+                "margin-page": "40px"
+        },
+        "fontFamily": {
+                "label-sm": ["Inter"],
+                "body-md": ["Inter"],
+                "body-sm": ["Inter"],
+                "headline-lg": ["Manrope"],
+                "label-md": ["Inter"],
+                "headline-lg-mobile": ["Manrope"],
+                "body-lg": ["Inter"],
+                "headline-xl": ["Manrope"],
+                "headline-md": ["Manrope"]
+        },
+        "fontSize": {
+                "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .circular-progress {
+            background: conic-gradient(var(--tw-colors-primary) 92%, var(--tw-colors-surface-container) 0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .circular-progress::before {
+            content: "";
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            background-color: white;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="bg-white/80 dark:bg-on-surface/80 backdrop-blur-xl w-[280px] h-full fixed left-0 top-0 border-r border-white/20 dark:border-white/10 shadow-sm flex flex-col p-4 z-50">
+<div class="mb-8 px-2 flex items-center space-x-3 mt-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container font-headline-xl text-headline-md font-bold">M</div>
+<div>
+<h1 class="font-headline-xl text-headline-md font-bold text-primary dark:text-primary-fixed-dim tracking-tight">HIT MIRA</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Academic Assistant</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md rounded-lg py-3 px-4 mb-6 flex items-center justify-center space-x-2 hover:opacity-90 scale-98 active:scale-95 transition-transform w-full">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Chat</span>
+</button>
+<div class="flex-1 overflow-y-auto space-y-1 pr-2">
+<!-- Active Tab -->
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-primary dark:text-primary-fixed-dim font-bold bg-primary/5 hover:bg-primary/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="font-body-md text-body-md truncate">HIT Open Day 2025</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-body-md text-body-md truncate">Tuyển Thành Viên HIT</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-body-md text-body-md truncate">HIT Tech Show</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-body-md text-body-md truncate">Nội Quy CLB</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-body-md text-body-md truncate">Hackathon HIT</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 space-y-1">
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-primary/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-[280px] flex flex-col h-screen relative">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-on-surface/80 backdrop-blur-xl docked full-width top-0 sticky z-40 border-b border-white/20 dark:border-white/10 flat no shadows flex justify-between items-center w-full px-gutter h-16 transition-all duration-200">
+<div class="flex items-center space-x-4">
+<img alt="HIT Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU9H5xxaTuMBlUbf1_eItcKWXQeM1a5HutBwpPBN7YKsII697ZrQjoU6D2lJ0eE3N3LuFKZnvJ9QjLiIgR5Pjn3zwkG-rbTzOJiHss6SqfbH5nSPjYbXxE6hwOa9-F25PYRxIrYTrWlyD9n0HrKInzh3neer0rql5DciGew1o5QdD0fHzqIY31y5JMHJjwuu6CV8SER_DbFED8tVEsvfn49DeQaWQj5zqjhwLwqhpDjByXzmgFmQV1f8BiC9gC2txXXIgjtNdTUL0"/>
+</div>
+<div class="flex-1 max-w-xl mx-8 hidden md:block">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container/50 border border-outline-variant/30 rounded-full py-2 pl-10 pr-4 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search academic resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-4 text-on-surface-variant">
+<button class="p-2 rounded-full hover:bg-primary/10 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary/10 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined">history_edu</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small, professional user avatar portrait of an academic professional in a bright, modern light-mode setting. Crisp focus, clean corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1QOWJkQT7JCqAxuhQ2Mv4P7KjxBPfINxk5k2w_SMtNPTwdjQi6QiHKJM__-yktpHyCqEHUZx-sFhmiEB-Odd91aR3ZWUymgDZa9z-k3pX8fsmV0rnQsnOXTzxg8Pog3khFNLta0Fvoen-YXALJeuw8AEk_4mobM9H7R81DRJ4bIFUkfU8tlJHu5iuOfjzU6WUbYfNuRAYPlZCT4YTRNF6lSPFCC6IqXxHPed2YZH-yk3FD3ISKqm60GThpjtyMpweZLXHAs31Axo"/>
+</div>
+</header>
+<!-- Canvas Area -->
+<main class="flex-1 overflow-y-auto p-margin-page pb-24">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Main View -->
+<div class="md:col-span-8 flex flex-col space-y-6">
+<!-- Large Event Card -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:-translate-y-1 transition-transform duration-300">
+<div class="h-48 w-full relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A highly professional, high-end promotional banner image for an academic tech open day. Bright, well-lit modern university auditorium setting in light-mode aesthetic. Students interacting with advanced AI displays. Crisp whites, soft grays, tech blue accents. Energetic and intelligent mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSeglPEWLdjAS8_XM1YD9X3g_3lVpTBOYlYzkQRhPiZGnqMCqmbFEDRGCriqVNrbxabEIi-aqRtKt-ddmeomYYPH-RX_8jAsZB19gYMy2x-3TLeb67HAUQ_xnqzSGLgZuWUaALt5vT12qbRLFC0tyt_96sGjrNf0KKKv6gMhnbdc0JbewgRDGDrhG1Zr6Hc2st2iakBtZSvWRh5WAnveWROQzjS26o2bqzhpOAqXuOFONO2NLiFxWzTe9nRoPG_r-iHV9K8xkgXy0"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/50 flex items-center space-x-1">
+<span class="material-symbols-outlined text-[16px] text-primary">event</span>
+<span class="font-label-sm text-label-sm text-on-surface">Sự kiện thường niên</span>
+</div>
+</div>
+<div class="p-6">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">HIT Open Day 2025</h1>
+<div class="flex items-center space-x-6 mb-4 text-on-surface-variant font-body-md text-body-md">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>15/03/2025</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<span>Hội trường A1</span>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mb-6 leading-relaxed">
+                                Sự kiện thường niên lớn nhất của Câu lạc bộ Tin học HIT, quy tụ hàng trăm sinh viên đam mê công nghệ. Nơi giới thiệu các dự án nổi bật, định hướng học tập và cơ hội kết nối với các doanh nghiệp IT hàng đầu.
+                            </p>
+<div class="flex space-x-4 border-t border-outline-variant/30 pt-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Hình ảnh</span>
+<span class="font-headline-md text-headline-md font-semibold text-primary">24</span>
+</div>
+<div class="w-px bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Video</span>
+<span class="font-headline-md text-headline-md font-semibold text-primary">5</span>
+</div>
+<div class="w-px bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Tài liệu</span>
+<span class="font-headline-md text-headline-md font-semibold text-primary">2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Multimodal Tabs -->
+<div class="flex space-x-2 border-b border-outline-variant/30 pb-2 overflow-x-auto no-scrollbar">
+<button class="px-4 py-2 rounded-full bg-primary/10 text-primary font-label-md text-label-md border border-primary/20 whitespace-nowrap">Tổng quan</button>
+<button class="px-4 py-2 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors whitespace-nowrap">Hình ảnh</button>
+<button class="px-4 py-2 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors whitespace-nowrap">Video</button>
+<button class="px-4 py-2 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors whitespace-nowrap">Tài liệu</button>
+<button class="px-4 py-2 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors whitespace-nowrap">Transcript</button>
+</div>
+<!-- Media Gallery (Grid) -->
+<div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Item 1 -->
+<div class="group relative rounded-lg overflow-hidden border border-outline-variant/30 aspect-video bg-surface-container cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A candid photograph from a tech conference, showing a student presenting a coding project on a large sleek screen. Modern university environment, bright daytime lighting, crisp focus. The scene uses a clean light-mode palette with subtle blue branding accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1FQjCjcAJ9gZHcDnGX3e_NtTaJ6m97ps84NJir4V1FBkNWIwfLa_ZyXJNmvwld9GoCqwPXoyS2TvsGZpicDy3-HKnBy8ged5kJXsqmsmKGXaxFkBPTaFCFGwAOAs4okPTQNHGIjTh36TpHGD3IwV3RhZfT0t4bERUJdPmuhygWj6EHXtQ22utv_cBtEdjKYISwXltc31hbhqJ6RnURttAhqxO_w4WZ2Pg5nSrA4APF-EbEbwEx_AfXg-YyUhSSsQdM_yZHenVWlg"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-3">
+<button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-primary transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-primary transition-colors"><span class="material-symbols-outlined text-[20px]">download</span></button>
+</div>
+<div class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-white font-label-sm text-[10px] flex items-center space-x-1">
+<span class="material-symbols-outlined text-[14px]">image</span>
+<span>JPG • 2.3MB</span>
+</div>
+</div>
+<!-- Item 2 (Video) -->
+<div class="group relative rounded-lg overflow-hidden border border-outline-variant/30 aspect-video bg-surface-container cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A wide shot photograph of a bustling university campus hall during a tech event. Students are milling around modern display booths. Bright natural light pouring through large windows. Light-mode aesthetic, airy and professional atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCICpywZOkPmnrXqkJQAFmZnSo07-7nTO-rdRGK8HqpLzldzhF_HRQZRX3zAOMnRTaLCurYG5XqvEQfquk37RiWcPmw6Y9TzIhHMS0tmjOXngqkc3aRJrJA1JLlj6qvDtBbgXRdcZuZ3pL68APVBscb5MoiGADdXGfEGg7OY0f-Dj26UVIbB5W_SJN7ryNSzRiVM2omnkQogXcbf_TJxhvKHBGsdC8-WJd4AHR8Yo4zLytci44CvE-L5RbbKl58ES3p8dzibJdyS8o"/>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+<div class="w-12 h-12 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-primary shadow-lg"><span class="material-symbols-outlined text-[24px]">play_arrow</span></div>
+</div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-3 z-20">
+<button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-primary transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-primary transition-colors"><span class="material-symbols-outlined text-[20px]">download</span></button>
+</div>
+<div class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-white font-label-sm text-[10px] flex items-center space-x-1 z-20">
+<span class="material-symbols-outlined text-[14px]">movie</span>
+<span>MP4 • 15.4MB</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="group relative rounded-lg overflow-hidden border border-outline-variant/30 aspect-video bg-surface-container cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A close-up shot of hands typing rapidly on a sleek, high-end laptop keyboard during a hackathon. The background is a slightly out-of-focus modern classroom with bright, airy lighting. The aesthetic is clean and professional, focusing on academic productivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyKHUA-1EqaxJbmYmY4EER1t0gQvu21cdMXFoJ7KrLBom8KhqFbbnZEXgORnJlW4uBevCPUK_rdfr0IYbnAkSxa7Z7mAfbuZK2ILUME4K9qHUzEsDxtAxr_x4VunYu2YdFO9YvyVRJSf4tBwrsY20gyppHvIs0CZInwh2_x4d8a8Ltzq2DhUKPMbqI_DzdMJFiw4UC8aa6y0qEwCaviJNvgYj-jFlIW0h6mr4UvyLVeJI8_-4ZYSOQYvsx3iv56GYMti5Fp-mGJrE"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-3">
+<button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-primary transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-primary transition-colors"><span class="material-symbols-outlined text-[20px]">download</span></button>
+</div>
+<div class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-white font-label-sm text-[10px] flex items-center space-x-1">
+<span class="material-symbols-outlined text-[14px]">image</span>
+<span>JPG • 1.8MB</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel (Info Panel) -->
+<div class="md:col-span-4 space-y-6">
+<div class="glass-panel rounded-xl p-6 flex flex-col space-y-6">
+<!-- Confidence Score -->
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-md text-body-lg font-semibold text-on-surface">AI Confidence</h3>
+<p class="font-body-md text-label-sm text-on-surface-variant mt-1">Based on retrieved sources</p>
+</div>
+<div class="relative w-16 h-16 circular-progress">
+<span class="relative z-10 font-headline-md text-label-md font-bold text-primary">92%</span>
+</div>
+</div>
+<hr class="border-outline-variant/30"/>
+<!-- Sources -->
+<div>
+<h3 class="font-label-md text-label-md font-semibold text-on-surface mb-3 uppercase tracking-wider text-xs">Sources</h3>
+<ul class="space-y-3">
+<li class="flex items-start space-x-3">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">public</span>
+<div>
+<p class="font-body-md text-label-md text-on-surface">Fanpage HIT</p>
+<p class="font-body-md text-[12px] text-on-surface-variant line-clamp-1">https://facebook.com/HITClub...</p>
+</div>
+</li>
+<li class="flex items-start space-x-3">
+<span class="material-symbols-outlined text-tertiary text-[20px] mt-0.5">description</span>
+<div>
+<p class="font-body-md text-label-md text-on-surface">Nội quy CLB</p>
+<p class="font-body-md text-[12px] text-on-surface-variant line-clamp-1">Internal Document • PDF</p>
+</div>
+</li>
+<li class="flex items-start space-x-3">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">folder</span>
+<div>
+<p class="font-body-md text-label-md text-on-surface">Tài liệu nội bộ</p>
+<p class="font-body-md text-[12px] text-on-surface-variant line-clamp-1">Drive Shared Folder</p>
+</div>
+</li>
+</ul>
+</div>
+<hr class="border-outline-variant/30"/>
+<!-- Metadata -->
+<div>
+<h3 class="font-label-md text-label-md font-semibold text-on-surface mb-3 uppercase tracking-wider text-xs">Metadata</h3>
+<div class="space-y-2 font-body-md text-label-md text-on-surface-variant">
+<div class="flex justify-between">
+<span>Uploaded</span>
+<span class="text-on-surface font-medium">2 days ago</span>
+</div>
+<div class="flex justify-between">
+<span>Creator</span>
+<span class="text-on-surface font-medium">Ban Truyền Thông</span>
+</div>
+<div class="flex justify-between">
+<span>Total Size</span>
+<span class="text-on-surface font-medium">1.2 GB</span>
+</div>
+</div>
+</div>
+<hr class="border-outline-variant/30"/>
+<!-- Related Events -->
+<div>
+<h3 class="font-label-md text-label-md font-semibold text-on-surface mb-3 uppercase tracking-wider text-xs">Related</h3>
+<div class="flex flex-wrap gap-2">
+<a class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[12px] hover:bg-primary/10 hover:text-primary transition-colors border border-outline-variant/20" href="#">Tuyển Thành Viên HIT</a>
+<a class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[12px] hover:bg-primary/10 hover:text-primary transition-colors border border-outline-variant/20" href="#">HIT Tech Show 2024</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

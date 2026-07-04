@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Media Preview - HIT MIRA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-error-container": "#93000a",
+                "on-primary-fixed-variant": "#723600",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#e5eeff",
+                "on-tertiary-fixed-variant": "#5c4208",
+                "surface-variant": "#d4e4fc",
+                "on-error": "#ffffff",
+                "tertiary-container": "#bf9c5b",
+                "primary-fixed-dim": "#ffb786",
+                "on-primary-container": "#5b2a00",
+                "surface-bright": "#f8f9ff",
+                "error": "#ba1a1a",
+                "secondary": "#555f71",
+                "on-tertiary-fixed": "#271900",
+                "primary-container": "#f58220",
+                "secondary-fixed": "#d9e3f9",
+                "on-secondary-fixed-variant": "#3d4759",
+                "outline": "#8a7264",
+                "surface-container-highest": "#d4e4fc",
+                "on-surface-variant": "#564336",
+                "on-background": "#0d1c2e",
+                "inverse-surface": "#223144",
+                "secondary-fixed-dim": "#bdc7dc",
+                "tertiary": "#775a20",
+                "on-secondary-container": "#596376",
+                "primary-fixed": "#ffdcc6",
+                "background": "#f8f9ff",
+                "inverse-on-surface": "#eaf1ff",
+                "on-tertiary-container": "#4b3400",
+                "tertiary-fixed": "#ffdea7",
+                "on-surface": "#0d1c2e",
+                "surface": "#f8f9ff",
+                "surface-container-low": "#eff4ff",
+                "surface-container-high": "#dce9ff",
+                "tertiary-fixed-dim": "#e8c17d",
+                "on-secondary-fixed": "#121c2c",
+                "on-primary": "#ffffff",
+                "surface-dim": "#ccdbf4",
+                "error-container": "#ffdad6",
+                "inverse-primary": "#ffb786",
+                "on-primary-fixed": "#311300",
+                "on-secondary": "#ffffff",
+                "primary": "#964900",
+                "surface-tint": "#964900",
+                "secondary-container": "#d6e0f6",
+                "on-tertiary": "#ffffff",
+                "outline-variant": "#ddc1b0"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "margin-desktop": "64px",
+                "unit": "4px",
+                "max-width": "1280px",
+                "margin-mobile": "16px",
+                "gutter": "24px"
+        },
+        "fontFamily": {
+                "label-sm": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "body-sm": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Manrope"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Manrope"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "headline-xl": [
+                        "Manrope"
+                ],
+                "headline-md": [
+                        "Manrope"
+                ]
+        },
+        "fontSize": {
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "14px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-xl": [
+                        "40px",
+                        {
+                                "lineHeight": "48px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        /* Custom styles for specific interactions and animations */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .dark .glass-panel {
+            background: rgba(13, 28, 46, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .media-nav-button {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .media-nav-button:hover {
+            transform: scale(1.1);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .media-nav-button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen overflow-hidden selection:bg-primary/20 selection:text-primary">
+<!-- The dashboard background (simulated to show modal context) -->
+<div class="fixed inset-0 w-full h-full bg-cover bg-center blur-sm opacity-50 pointer-events-none" data-alt="A blurred background showing a modern web dashboard interface. The interface is light and airy, featuring subtle glassmorphic elements and clean white panels with a professional tech aesthetic. A soft, high-key lighting style pervades the scene, emphasizing the sophisticated, modern academic feel."></div>
+<!-- Modal Backdrop -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 backdrop-blur-3xl">
+<!-- Modal Container -->
+<div class="relative flex flex-col md:flex-row w-full max-w-screen-2xl h-[1024px] md:h-[921px] md:max-h-[900px] md:m-8 bg-transparent overflow-hidden rounded-none md:rounded-2xl shadow-2xl">
+<!-- Top Bar (Mobile / Floating on Web) -->
+<div class="absolute top-0 left-0 right-0 z-20 flex justify-between items-center p-4 md:p-6 glass-panel rounded-b-xl md:rounded-none md:bg-transparent md:backdrop-blur-none md:border-none md:bg-gradient-to-b md:from-inverse-surface/80 md:to-transparent">
+<div class="flex items-center gap-4 text-on-surface md:text-white">
+<div class="flex flex-col">
+<h2 class="font-label-md text-label-md font-semibold truncate max-w-[200px] md:max-w-md">HIT_Tech_Show_2024_Keynote.jpg</h2>
+<span class="font-label-sm text-label-sm opacity-70">JPG • 3.5MB</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Close" class="p-2 rounded-full hover:bg-surface-container/50 md:hover:bg-white/20 transition-colors text-on-surface md:text-white">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<!-- Main Media Area -->
+<div class="relative flex-1 flex items-center justify-center bg-black/5 md:bg-black/20 group">
+<!-- Navigation Arrows -->
+<button aria-label="Previous media" class="absolute left-4 z-10 p-3 rounded-full bg-white/70 backdrop-blur-md shadow-sm media-nav-button text-on-surface hidden md:flex items-center justify-center">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button aria-label="Next media" class="absolute right-4 z-10 p-3 rounded-full bg-white/70 backdrop-blur-md shadow-sm media-nav-button text-on-surface hidden md:flex items-center justify-center">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<!-- The Image -->
+<div class="relative w-full h-full max-h-full flex items-center justify-center p-0 md:p-12 overflow-hidden">
+<img alt="HIT Tech Show Keynote" class="max-w-full max-h-full object-contain object-center shadow-lg transition-transform duration-500 hover:scale-[1.02]" data-alt="A high-resolution photograph capturing a dynamic moment at a technology conference. A speaker is on stage in front of a large screen displaying complex code and architectural diagrams. The lighting is dramatic, with bright spotlights illuminating the speaker against a dark auditorium background, emphasizing a cutting-edge, professional tech environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzGUHvCPro5WOAYUq-QPO23LAkyq4YwEcPJHm4mueBKx1pWbqwcVEwEkzWeWSOjvCmtlQZzvsiCD2WyfKlOS47IxM_Hp8XvlucmsWs6H4PyJFfv8bEy-zHFW90FdRK7ZwGRf4PyYngMmbf9uoiqcYr7ZDIdxCjpKkuyuaSAoxi5uvCM-Cdvjc4kZ_OZd7QUHztPDAqAC1zr6kxf1ITZapUnPoESoiH4zbinsWAvqMLzQaWZfI3o-RWvDsaiS_P-dUuUOMZYcH3z8c"/>
+</div>
+</div>
+<!-- Info / Action Sidebar -->
+<div class="w-full md:w-[320px] flex-shrink-0 glass-panel flex flex-col justify-between border-l border-white/20">
+<div class="p-6 overflow-y-auto hidden md:block">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Details</h3>
+<div class="space-y-6">
+<!-- Metadata Block -->
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Date</span>
+<span class="block font-body-md text-body-md text-on-surface font-medium">October 24, 2024</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Event</span>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                                HIT Tech Show
+                            </div>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Source</span>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">person</span>
+</div>
+<span class="block font-body-md text-body-md text-on-surface">Media Team</span>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30">
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Tags</span>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm border border-outline-variant/30">Keynote</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm border border-outline-variant/30">Stage</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm border border-outline-variant/30">2024</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bottom Bar -->
+<div class="p-4 md:p-6 bg-surface/50 backdrop-blur-md border-t border-white/20 mt-auto">
+<div class="flex flex-col gap-3">
+<button class="w-full py-3 px-4 bg-primary text-on-primary rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-2 shadow-sm hover:bg-primary-container hover:text-on-primary-container transition-colors active:scale-95 transform duration-150">
+<span class="material-symbols-outlined">download</span>
+                            Download File
+                        </button>
+<div class="flex gap-3">
+<button class="flex-1 py-2 px-4 border border-primary text-primary rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-2 hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined">fullscreen</span>
+                                Full Screen
+                            </button>
+<button aria-label="More options" class="p-2 border border-outline-variant/30 text-on-surface-variant rounded-lg hover:bg-surface-container transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>
